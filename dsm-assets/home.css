@@ -511,8 +511,8 @@ header { background: white; }
 .client-services { background: #f7f8f9; border-bottom: 5px solid #ff7c36; }
 .client-service-grid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); grid-auto-rows: 1fr; gap: 18px; }
 .client-service { grid-column: span 2; display: flex; flex-direction: column; border: 1px solid var(--line); border-radius: 18px; background: white; box-shadow: var(--shadow); overflow: hidden; }
-.service-media { position: relative; aspect-ratio: 2.15; flex: none; background: #dbd5d0; }
-.service-media img { position: absolute; inset: 0; inline-size: 100%; block-size: 100%; object-fit: cover; }
+.service-media { position: relative; width: 100%; flex: none; overflow: hidden; background: #dbd5d0; }
+.service-media img { display: block; width: 100%; height: auto; aspect-ratio: 2.15; object-fit: cover; }
 .service-media .mark { position: absolute; inset: 12px auto auto 12px; background: var(--orange); color: #151b25; border: 2px solid white; width: 44px; height: 44px; }
 .service-body { flex: 1; display: flex; flex-direction: column; align-items: stretch; padding: 17px; gap: 8px; }
 .service-body h3, .service-body ul { margin: 0; }
@@ -851,7 +851,7 @@ main > .section { padding-block: var(--section-padding); }
 .client-service .service-media .mark { width: 55px; height: 55px; background: var(--accent); color: white; border-radius: 12px; }
 .client-service .service-media .mark svg { width: 65%; height: 65%; }
 .client-service .service-body { padding: 20px; gap: 12px; }
-.client-service .service-body h3 { font-size: 1.375rem; line-height: 1.25; font-weight: 700; }
+.client-service .service-body h3 { font-size: clamp(1.0625rem, 1.4vw, 1.25rem); line-height: 1.25; font-weight: 700; }
 .service-letter { color: #bd3a00; }
 .client-service .check-list li { color: var(--ink); margin-bottom: 2px; line-height: 1.35; }
 .client-service .check-list li::before { background: #c63800; color: white; }
@@ -941,7 +941,7 @@ main .section .intro, .services-intro { max-width: 850px; }
 .button:disabled { cursor: default; opacity: .65; }
 main > .client-services { padding-bottom: calc(var(--section-padding) + 16px); }
 .client-service-grid, .client-projects .gallery-grid { gap: 24px; }
-.client-service h3 { min-block-size: 2.5em; }
+@media (min-width: 768px) and (max-width: 1199px) { .client-service h3 { min-block-size: 2.5em; } }
 @media (min-width: 1200px) { .client-service:nth-child(4) { grid-column: 2 / span 2; } }
 .client-service .check-list li { font-size: 1rem; line-height: 1.5; }
 .client-about .fitting-features h3 { font-size: clamp(1.375rem, 2vw, 1.75rem); }
@@ -1024,7 +1024,7 @@ main > .client-services { padding-bottom: calc(var(--section-padding) + 16px); }
   .client-service, .client-service:last-child { grid-column: 1; }
   .client-service h3 { min-block-size: 0; }
   .client-service-grid, .client-projects .gallery-grid { gap: 16px; }
-  .client-service .service-media { aspect-ratio: 2; }
+  .client-service .service-media img { aspect-ratio: 2; }
   .client-service .service-body, .client-why .why-card { padding: 16px; }
   .client-service .service-body h3, .client-steps h3 { font-size: 1.25rem; }
   .client-service .check-list li, .client-steps p, .stage-tasks,
