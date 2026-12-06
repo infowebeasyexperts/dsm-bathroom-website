@@ -1,0 +1,20 @@
+# Local WordPress configuration and secrets
+wp-config.php
+.env
+.env.*
+
+# Generated or environment-specific WordPress content
+wp-content/uploads/
+wp-content/cache/
+wp-content/upgrade/
+wp-content/backups/
+
+# Database exports and local logs
+*.sql
+*.sql.gz
+*.log
+
+# Operating system and editor files
+.DS_Store
+Thumbs.db
+.vscode/
