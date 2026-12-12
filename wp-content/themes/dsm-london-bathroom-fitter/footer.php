@@ -16,3 +16,5 @@
 <?php wp_footer(); ?>
 </body>
 </html>
+<a class="footer-blog-link" href="<?php echo esc_url( home_url( '/blog/' ) ); ?>">Read our blog</a><script>document.addEventListener('DOMContentLoaded',function(){var l=document.querySelector('.footer-blog-link'),f=document.querySelector('.footer-brand');if(l&&f)f.appendChild(l);});</script>
+<script>document.addEventListener('DOMContentLoaded',function(){var l=document.querySelector('.footer-blog-link'),q=document.querySelectorAll('.footer-link-list')[1];if(l&&q){var li=document.createElement('li');li.appendChild(l);q.appendChild(li);}});</script>

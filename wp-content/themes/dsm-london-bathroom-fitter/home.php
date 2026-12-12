@@ -1,0 +1,1 @@
+<?php $blog_query = new WP_Query( array( 'post_type' => 'post', 'post_status' => 'publish', 'paged' => max( 1, get_query_var( 'paged' ) ), 'posts_per_page' => 9 ) ); include get_theme_file_path( 'blog-template.php' );

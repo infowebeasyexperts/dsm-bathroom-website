@@ -38,21 +38,44 @@ document.querySelectorAll('[data-service]').forEach(link => {
   });
 });
 const quoteForm = document.querySelector('#quote');
-if (quoteForm) {
-  quoteForm.querySelector('button[type=submit]').disabled = false;
-  quoteForm.addEventListener('submit', event => {
+if (quoteForm instanceof HTMLFormElement && window.dsmQuote) {
+  const submit = quoteForm.querySelector('button[type=submit]');
+  const status = quoteForm.querySelector('#quote-delivery');
+  status.setAttribute('role', 'status');
+  status.textContent = '';
+  submit.disabled = false;
+  quoteForm.addEventListener('submit', async event => {
     event.preventDefault();
     const form = new FormData(event.currentTarget);
-    const body = [
-      'Hello DSM,', '',
-      'I would like to request a bathroom quote.', '',
-      'Name: ' + form.get('name'),
-      'Email: ' + form.get('email'),
-      'Postcode: ' + form.get('postcode'),
-      'Service: ' + (form.get('service') || 'To be discussed'), '',
-      form.get('details')
-    ].join('\r\n');
-    window.location.href = 'mailto:dsmcity7sale@gmail.com?subject=' +
-      encodeURIComponent('Bathroom quote request') + '&body=' + encodeURIComponent(body);
+    form.set('action', 'dsm_send_quote');
+    form.set('nonce', window.dsmQuote.nonce);
+    submit.disabled = true;
+    status.textContent = 'Sending your request…';
+    try {
+      const response = await fetch(window.dsmQuote.url, { method: 'POST', body: form });
+      const result = await response.json();
+      status.textContent = result.data || 'Please refresh the page and try again.';
+      if (result.success) quoteForm.reset();
+    } catch {
+      status.textContent = 'Could not confirm submission. Please check your connection.';
+    } finally {
+      submit.disabled = false;
+    }
   });
+}
+// On the homepage the section links are fragments; service and blog pages use full URLs.
+const homeSectionLink = navigation.querySelector('.nav-home');
+if (homeSectionLink && navigation.querySelector('a[href="#areas"]')) {
+    const sectionLinks = [homeSectionLink, ...navigation.querySelectorAll(':scope > a[href^="#"]:not(.nav-home)')];
+    function updateSectionHighlight() {
+        const selected = sectionLinks.find(link => link.hash === location.hash) || homeSectionLink;
+        for (const link of sectionLinks) {
+            link.classList.toggle('nav-home', link === selected);
+            if (link === selected) link.setAttribute('aria-current', 'location');
+            else link.removeAttribute('aria-current');
+        }
+    }
+    window.addEventListener('hashchange', updateSectionHighlight);
+    window.addEventListener('pageshow', updateSectionHighlight);
+    updateSectionHighlight();
 }

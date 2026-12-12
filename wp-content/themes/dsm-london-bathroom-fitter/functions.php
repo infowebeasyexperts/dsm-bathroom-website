@@ -96,3 +96,49 @@ add_filter( 'render_block_core/html', function ( $markup ) {
 
     return $html->get_updated_html();
 } );
+add_action( 'after_setup_theme', function () { add_theme_support( 'post-thumbnails' ); } );
+add_action( 'wp_head', function () { if ( dsm_is_service_request() ) { echo '<style>.site-header .nav-home{color:inherit;text-decoration:none}.site-header .nav-home::after{display:none}.site-header .services-menu summary{color:#bd3a00;position:relative}.site-header .services-menu summary::before{content:"";position:absolute;inset:auto 0 -9px;height:3px;background:#ff5100;border-radius:2px}</style>'; } elseif ( ! is_front_page() ) { echo '<style>.site-header .nav-home{color:inherit;text-decoration:none}.site-header .nav-home::after{display:none}</style>'; } } );
+function dsm_is_blog_request() { $request_path = isset( $_SERVER['REQUEST_URI'] ) ? wp_parse_url( wp_unslash( $_SERVER['REQUEST_URI'] ), PHP_URL_PATH ) : ''; return is_string( $request_path ) && (bool) preg_match( '#/blog(?:/page/[0-9]+)?/?$#', $request_path ); }
+add_filter( 'template_include', function ( $template ) { if ( dsm_is_blog_request() ) { status_header( 200 ); return get_theme_file_path( 'home.php' ); } return $template; }, 99 );
+add_action( 'template_redirect', function () { if ( dsm_is_blog_request() ) { global $wp_query; if ( isset( $wp_query ) && $wp_query instanceof WP_Query ) { $wp_query->is_404 = false; } status_header( 200 ); } }, 0 );
+add_filter( 'pre_get_document_title', function ( $title ) { return dsm_is_blog_request() ? 'Blog | DSM London Bathroom Fitter' : $title; }, 99 );
+add_filter( 'pre_get_document_title', function ( $title ) { $slug = dsm_requested_service_slug(); if ( $slug ) return ucwords( str_replace( '-', ' ', $slug ) ) . ' | DSM London Bathroom Fitter'; return $title; }, 100 );
+add_action( 'wp_enqueue_scripts', function () { if ( dsm_is_service_request() ) { wp_dequeue_script( 'dsm-home' ); wp_enqueue_script( 'dsm-service-navigation', get_theme_file_uri( 'assets/service-navigation.js' ), array(), wp_get_theme()->get( 'Version' ), true ); } }, 20 );
+add_action( 'wp_enqueue_scripts', function () {
+    if ( is_front_page() ) {
+        wp_localize_script( 'dsm-home', 'dsmQuote', array(
+            'url'   => admin_url( 'admin-ajax.php' ),
+            'nonce' => wp_create_nonce( 'dsm_quote' ),
+        ) );
+    }
+}, 25 );
+
+function dsm_send_quote() {
+    check_ajax_referer( 'dsm_quote', 'nonce' );
+    $fields = array();
+    foreach ( array( 'name', 'email', 'postcode', 'service', 'details' ) as $key ) {
+        $value = isset( $_POST[ $key ] ) && is_string( $_POST[ $key ] ) ? wp_unslash( $_POST[ $key ] ) : '';
+        $fields[ $key ] = sanitize_textarea_field( $value );
+        if ( strlen( $value ) > ( 'details' === $key ? 8000 : 254 ) ) {
+            wp_send_json_error( 'Please shorten your entry and try again.', 422 );
+        }
+    }
+    if ( ! $fields['name'] || ! is_email( $fields['email'] ) || ! $fields['postcode'] || ! $fields['service'] ) {
+        wp_send_json_error( 'Please enter your name, email, postcode and service.', 422 );
+    }
+    $limit = 'dsm_quote_' . md5( $_SERVER['REMOTE_ADDR'] ?? '' );
+    if ( get_transient( $limit ) ) {
+        wp_send_json_error( 'Please wait a minute before submitting another request.', 429 );
+    }
+    set_transient( $limit, 1, MINUTE_IN_SECONDS );
+    $lines = array();
+    foreach ( $fields as $key => $value ) {
+        $lines[] = ucfirst( $key ) . ': ' . $value;
+    }
+    if ( ! wp_mail( 'max10maityabhinandan@gmail.com', 'Bathroom quote request', implode( "\n", $lines ), array( 'Reply-To: ' . $fields['email'] ) ) ) {
+        wp_send_json_error( 'The mail server could not accept your request. Please try again later or call us.', 503 );
+    }
+    wp_send_json_success( 'Thank you. Your quote request was accepted for sending.' );
+}
+add_action( 'wp_ajax_dsm_send_quote', 'dsm_send_quote' );
+add_action( 'wp_ajax_nopriv_dsm_send_quote', 'dsm_send_quote' );
