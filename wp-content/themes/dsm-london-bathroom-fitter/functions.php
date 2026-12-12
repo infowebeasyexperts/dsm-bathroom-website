@@ -5,12 +5,19 @@ add_action( 'after_setup_theme', function () {
 } );
 
 add_action( 'wp_enqueue_scripts', function () {
-    $version = wp_get_theme()->get( 'Version' );
-    wp_enqueue_style( 'dsm-home', get_theme_file_uri( 'assets/home.css' ), array(), $version );
-    wp_enqueue_script( 'dsm-home', get_theme_file_uri( 'assets/home.js' ), array(), $version, true );
+    $theme_version  = wp_get_theme()->get( 'Version' );
+    $home_css_path  = get_theme_file_path( 'assets/home.css' );
+    $home_js_path   = get_theme_file_path( 'assets/home.js' );
+    $service_path   = get_theme_file_path( 'assets/services.css' );
+    $home_css_ver   = file_exists( $home_css_path ) ? filemtime( $home_css_path ) : $theme_version;
+    $home_js_ver    = file_exists( $home_js_path ) ? filemtime( $home_js_path ) : $theme_version;
+    $service_css_ver = file_exists( $service_path ) ? filemtime( $service_path ) : $theme_version;
+
+    wp_enqueue_style( 'dsm-home', get_theme_file_uri( 'assets/home.css' ), array(), $home_css_ver );
+    wp_enqueue_script( 'dsm-home', get_theme_file_uri( 'assets/home.js' ), array(), $home_js_ver, true );
 
     if ( dsm_is_service_request() ) {
-        wp_enqueue_style( 'dsm-services', get_theme_file_uri( 'assets/services.css' ), array( 'dsm-home' ), $version );
+        wp_enqueue_style( 'dsm-services', get_theme_file_uri( 'assets/services.css' ), array( 'dsm-home' ), $service_css_ver );
     }
 } );
 
