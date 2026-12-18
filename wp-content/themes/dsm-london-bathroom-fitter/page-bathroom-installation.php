@@ -1,6 +1,6 @@
 <?php
 $service = [
-    'image' => 'Modern Navy Vanity Bathroom.png',
+    'image' => 'Modern Bathroom with Orange Accents.png',
     'image_alt' => 'Modern bathroom with a navy vanity and black-framed walk-in shower',
     'secondary_image' => 'Framed Modern Beige Bathroom Cutout.png',
     'secondary_alt' => 'Beige tiled bathroom with a fitted bath and glass shower',

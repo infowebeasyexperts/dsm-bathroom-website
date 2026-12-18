@@ -42,7 +42,7 @@ get_header();
             <?php endif; ?>
         </div>
     </div>
-    <img class="ds-photo" src="<?php echo esc_url( get_theme_file_uri( 'assets/' . $service['image'] ) ); ?>" alt="<?php echo esc_attr( $service['image_alt'] ); ?>">
+    <img class="<?php echo $is_installation ? 'ds-art' : 'ds-photo'; ?>" src="<?php echo esc_url( get_theme_file_uri( 'assets/' . $service['image'] ) ); ?>" alt="<?php echo esc_attr( $service['image_alt'] ); ?>">
     <ul class="ds-trust">
         <?php foreach ( $service['trust'] as $label ) : ?><li><?php echo esc_html( $label ); ?></li><?php endforeach; ?>
     </ul>

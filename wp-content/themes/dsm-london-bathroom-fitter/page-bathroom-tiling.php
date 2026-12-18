@@ -1,7 +1,7 @@
 <?php
 $service = [
-    'image' => 'client-tiling.jpg',
-    'image_alt' => 'Bathroom tiling detail',
+    'image' => 'Matte Navy Marble Bathroom Retreat.png',
+    'image_alt' => 'Matte navy and marble bathroom with walk-in shower and bespoke vanity',
     'secondary_image' => 'client-portfolio-renovation.jpg',
     'secondary_alt' => 'Bathroom renovation with finished tiling',
     'title' => 'Bespoke Bathroom Tiling & Luxury Flooring in London',

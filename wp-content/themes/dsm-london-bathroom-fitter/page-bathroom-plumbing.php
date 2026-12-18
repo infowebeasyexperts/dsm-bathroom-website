@@ -1,7 +1,7 @@
 <?php
 $service = [
-    'image' => 'basin-plumbing.jpg',
-    'image_alt' => 'Bathroom plumbing and basin installation',
+    'image' => 'Gold-Accented Bathroom with Orange Border.png',
+    'image_alt' => 'Modern grey bathroom with gold-accented plumbing fixtures and navy vanity',
     'secondary_image' => 'client-complete-installation.jpg',
     'secondary_alt' => 'Completed bathroom installation',
     'title' => 'Expert Bathroom Plumbers & Finishers in London',

@@ -1,7 +1,7 @@
 <?php
 $service = [
-    'image' => 'client-service-shower.jpg',
-    'image_alt' => 'Contemporary shower installation',
+    'image' => 'Modern Plum-Framed Bathroom Interior.png',
+    'image_alt' => 'Modern bathroom with plum-framed shower enclosure, marble walls and matching vanity',
     'secondary_image' => 'wet-room.jpg',
     'secondary_alt' => 'Wet room bathroom installation',
     'title' => 'Specialist Shower & Wet Room Fitters in London',

@@ -1,7 +1,7 @@
 <?php
 $service = [
-    'image' => 'client-renovation.jpg',
-    'image_alt' => 'Bathroom renovation project',
+    'image' => 'Modern Beige Bathroom with Navy Vanity.png',
+    'image_alt' => 'Modern beige bathroom with navy vanity, walk-in shower and wall-mounted toilet',
     'secondary_image' => 'client-small-bathroom.jpg',
     'secondary_alt' => 'Small bathroom refurbishment',
     'title' => 'Complete Bathroom Renovation Services in London',
@@ -160,7 +160,7 @@ $service = [
                 ],
                 [
                     'icon' => 'home',
-                    'title' => 'Family Bathrooms renovation',
+                    'title' => 'Family Bathrooms Renovation',
                     'body' => [
                         'The function of a family bathroom is to satisfy the various functions, needs, and uses people can use. A proper renovation project can allow you to create better storage solutions, improved functionality and arrangement of fittings.',
                         'We will consider appropriate combination of shower units, baths, sinks, and various bathroom fittings based on the space available.',
