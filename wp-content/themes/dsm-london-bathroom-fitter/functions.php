@@ -142,7 +142,7 @@ function dsm_send_quote() {
     foreach ( $fields as $key => $value ) {
         $lines[] = ucfirst( $key ) . ': ' . $value;
     }
-    if ( ! wp_mail( 'max10maityabhinandan@gmail.com', 'Bathroom quote request', implode( "\n", $lines ), array( 'Reply-To: ' . $fields['email'] ) ) ) {
+    if ( ! wp_mail( 'mukesh143ever@gmail.com', 'Bathroom quote request', implode( "\n", $lines ), array( 'Reply-To: ' . $fields['email'] ) ) ) {
         wp_send_json_error( 'The mail server could not accept your request. Please try again later or call us.', 503 );
     }
     wp_send_json_success( 'Thank you. Your quote request was accepted for sending.' );
