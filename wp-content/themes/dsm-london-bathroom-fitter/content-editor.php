@@ -56,6 +56,9 @@ function dsm_page_content( $source, $page, &$fields = null ) {
         $portfolio = 'projects' === $group;
         $values = $portfolio ? $home : $saved;
         $value = $values[ $key ] ?? $default;
+        if ( in_array( $kind, array( 'href', 'src', 'credit-url' ), true ) ) {
+            $value = dsm_content_url( $value );
+        }
         if ( is_array( $fields ) && ! ( $service && $portfolio ) ) {
             $fields[ $key ] = compact( 'group', 'kind', 'label', 'default', 'value' );
         }

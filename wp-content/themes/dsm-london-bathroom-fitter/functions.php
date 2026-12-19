@@ -156,3 +156,4 @@ add_action( 'wp_ajax_dsm_send_quote', 'dsm_send_quote' );
 add_action( 'wp_ajax_nopriv_dsm_send_quote', 'dsm_send_quote' );
 
 require_once __DIR__ . '/content-editor.php';
+require_once __DIR__ . '/content-seed.php';
