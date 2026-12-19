@@ -1,6 +1,6 @@
-<?php
-$is_installation = 'bathroom-installation' === dsm_requested_service_slug();
-$call = 'bathroom-tiling' === dsm_requested_service_slug();
+<?php $dsm_slug = $dsm_preview_slug ?? dsm_requested_service_slug();
+$is_installation = 'bathroom-installation' === $dsm_slug;
+$call = 'bathroom-tiling' === $dsm_slug;
 $accent = $is_installation ? 'Built to Last' : 'in London';
 $paragraphs = static function ( $lines ) {
     foreach ( $lines as $line ) {
@@ -27,10 +27,10 @@ $icons = [
     'people' => 'M12 8a4 4 0 1 1-8 0 4 4 0 0 1 8 0M2 21a6 6 0 0 1 12 0M16 5a4 4 0 0 1 0 8m1 3q5 0 5 5',
 ];
 $quote_url = dsm_section_url( '#quote' );
-$portfolio_url = 'https://www.dsmcityconstructionltd.co.uk/gallery/';
-get_header();
+if ( ! isset( $dsm_preview_slug ) ) { get_header(); ob_start(); }
 ?>
-<main id="main" class="dsm-service">
+<main id="main">
+<div class="dsm-service">
 <section class="ds-hero wrap ds-split">
     <div>
         <h1><?php echo esc_html( substr( $service['title'], 0, -strlen( $accent ) ) ); ?><span class="ds-hero-accent"><?php echo esc_html( $accent ); ?></span></h1>
@@ -88,12 +88,24 @@ get_header();
         <a class="button" href="<?php echo esc_url( $quote_url ); ?>"><?php echo esc_html( $service['area_button'] ); ?> ?</a>
     </div>
     <img class="ds-art" loading="lazy" alt="" src="<?php echo esc_url( get_theme_file_uri( 'assets/London Skyline with Orange Arches.png' ) ); ?>"></div></section>
-<section id="service-portfolio" class="ds-portfolio"><div class="wrap"><p class="ds-eyebrow">Our Project Experience</p><h2>Recent Bathroom <em>Installation and Renovation</em> Projects</h2><p class="ds-portfolio-intro">Explore examples of bathroom installation, renovation and refurbishment, from contemporary shower enclosures to refined wall finishes and practical fittings.</p><div class="ds-portfolio-grid">
-<figure><img loading="lazy" src="<?php echo esc_url( get_theme_file_uri( 'assets/client-portfolio-shower.jpg' ) ); ?>" alt="Curved glass shower enclosure beside a floating vanity"><figcaption><strong>Modern Shower Enclosure</strong><span>Sleek fixtures and contemporary wall finishes</span></figcaption></figure>
-<figure><img loading="lazy" src="<?php echo esc_url( get_theme_file_uri( 'assets/client-portfolio-renovation.jpg' ) ); ?>" alt="Freestanding bath and oak vanity in a light stone bathroom"><figcaption><strong>Bathroom Renovation</strong><span>Freestanding bath and warm limestone finishes</span></figcaption></figure>
-<figure><img loading="lazy" src="<?php echo esc_url( get_theme_file_uri( 'assets/client-portfolio-ensuite.jpg' ) ); ?>" alt="Compact ensuite with a green and gold vanity and glass shower"><figcaption><strong>Contemporary Ensuite</strong><span>Stylish, practical and space-efficient</span></figcaption></figure>
-</div><div class="ds-portfolio-cta"><p>See more of our bathroom installation and renovation projects in our portfolio.</p><a class="button" href="<?php echo esc_url( $portfolio_url ); ?>" target="_blank" rel="noopener">View Our Portfolio →</a></div></div></section>
+</div>
+<?php
+// Keep the homepage gallery outside the service-specific typography rules.
+$home_markup = file_get_contents( get_theme_file_path( 'home.html' ) );
+if ( preg_match( '/<section\b[^>]*\bid="projects"[^>]*>.*?<\/section>/is', $home_markup, $portfolio ) ) {
+    echo str_replace(
+        array( 'id="projects"', 'dsm-assets/' ),
+        array( 'id="service-portfolio"', trailingslashit( get_theme_file_uri( 'assets' ) ) ),
+        $portfolio[0]
+    );
+}
+?>
+<div class="dsm-service">
 <section class="wrap ds-faq"><h2>Frequently Asked <em>Questions</em></h2><?php foreach ( $service['faqs'] as $faq ) : ?><details><summary><?php echo esc_html( $faq[0] ); ?></summary><p><?php echo esc_html( $faq[1] ); ?></p></details><?php endforeach; ?></section>
 <section class="ds-band"><div class="wrap ds-split"><div><h2><?php echo esc_html( $service['cta'][0] ); ?></h2><?php $paragraphs( array_slice( $service['cta'], 1 ) ); ?><a class="button" href="<?php echo esc_url( $quote_url ); ?>"><?php echo esc_html( $service['button'] ); ?></a> <a href="tel:+447307544544">07307 544 544</a></div><img class="ds-photo" loading="lazy" src="<?php echo esc_url( get_theme_file_uri( 'assets/' . ( $is_installation ? 'Modern Navy Vanity Bathroom.png' : $service['image'] ) ) ); ?>" alt=""></div></section>
+</div>
 </main>
-<?php get_footer();
+<?php if ( ! isset( $dsm_preview_slug ) ) {
+    echo dsm_page_content( ob_get_clean(), $dsm_slug );
+    get_footer();
+}

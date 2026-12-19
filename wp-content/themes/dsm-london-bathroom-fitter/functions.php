@@ -46,7 +46,7 @@ function dsm_is_service_request() {
 }
 
 function dsm_requested_service_slug() {
-    $slugs = array( 'bathroom-installation', 'bathroom-renovation', 'bathroom-tiling', 'showers-wet-rooms', 'bathroom-plumbing' );
+    $slugs = dsm_content_services();
 
     if ( is_page( $slugs ) ) {
         return get_post_field( 'post_name', get_queried_object_id() );
@@ -154,3 +154,5 @@ function dsm_send_quote() {
 }
 add_action( 'wp_ajax_dsm_send_quote', 'dsm_send_quote' );
 add_action( 'wp_ajax_nopriv_dsm_send_quote', 'dsm_send_quote' );
+
+require_once __DIR__ . '/content-editor.php';
